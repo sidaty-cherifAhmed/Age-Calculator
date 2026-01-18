@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Age Calculator — Modern UI</title>
+
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0b1020;
+        --card: rgba(255, 255, 255, 0.06);
+        --card-2: rgba(
+          255,
+          255,
+          255,
+          0.08
+        );
+        --border: rgba(255, 255, 255, 0.12);
+        --text: #e9eefc;
+        --muted: rgba(233, 238, 252, 0.7);
+        --accent: #7aa2ff;
+        --good: #39d98a;
+        --bad: #ff5c7a;
+        --radius: 18px;
+        --shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      }
+
+      * {
+        box-sizing: border-box; 
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center; 
+        padding: 24px;
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial,
+          sans-serif;
+        background: radial-gradient(
+            1200px 800px at 20% 10%,
+            rgba(122, 162, 255, 0.18),
+            transparent 60%
+          ),
+          radial-gradient(
+            1000px 700px at 90% 20%,
+            rgba(57, 217, 138, 0.12),
+            transparent 60%
+          ),
+          var(--bg);
+        color: var(--text);
+      }
+
+      .app {
+        width: min(920px, 100%); 
+        display: grid;
+        gap: 16px;
+      }
+
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 18px 20px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        background: var(--card);
+        box-shadow: var(--shadow);
+      }
+
+      .title {
+        display: grid;
+        gap: 4px;
+      }
+
+      .title h1 {
+        margin: 0;
+        font-size: 20px;
+        letter-spacing: 0.2px;
+      }
+
+      .title p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .chip {
+        border: 1px solid var(--border);
+        background: var(--card-2);
+        padding: 8px 10px;
+        border-radius: 999px; 
+        font-size: 12px;
+        color: var(--muted);
+        white-space: nowrap;
+      }
+
+      .grid {
+        display: grid;
+        gap: 16px;
+        grid-template-columns: 1.1fr 0.9fr;
+      }
+
+      @media (max-width: 860px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .card {
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        background: var(--card);
+        box-shadow: var(--shadow);
+        overflow: hidden; 
+      }
+
+      .cardHead {
+        padding: 16px 18px;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .cardHead h2 {
+        margin: 0;
+        font-size: 15px;
+      }
+
+      .cardBody {
+        padding: 18px;
+        display: grid;
+        gap: 14px;
+      }
+
+      label {
+        display: grid;
+        gap: 8px;
+      }
+
+      .labelRow {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .labelRow span {
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      input[type="date"] {
+        width: 100%;
+        padding: 12px 12px;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.06);
+        color: var(--text);
+        outline: none;
+      }
+
+      input[type="date"]:focus {
+        border-color: rgba(122, 162, 255, 0.6);
+        box-shadow: 0 0 0 3px rgba(122, 162, 255, 0.18);
+      }
+
+      .btnRow {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      button {
+        cursor: pointer;
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.08);
+        color: var(--text);
+        padding: 11px 14px;
+        border-radius: 12px;
+        font-weight: 600;
+        letter-spacing: 0.2px;
+      }
+
+      button.primary {
+        border-color: rgba(122, 162, 255, 0.55);
+        background: rgba(122, 162, 255, 0.16);
+      }
+
+      button:hover {
+        filter: brightness(1.08);
+      }
+
+      .hint {
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.5;
+      }
+
+      .msg {
+        padding: 10px 12px;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.05);
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .msg.bad {
+        border-color: rgba(255, 92, 122, 0.55);
+        background: rgba(255, 92, 122, 0.12);
+        color: rgba(255, 210, 219, 0.95);
+      }
+
+      .msg.good {
+        border-color: rgba(57, 217, 138, 0.55);
+        background: rgba(57, 217, 138, 0.12);
+        color: rgba(209, 255, 234, 0.95);
+      }
+
+      .stats {
+        display: grid;
+        gap: 12px;
+      }
+
+      .statGrid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+
+      @media (max-width: 520px) {
+        .statGrid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .stat {
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 14px 14px;
+        background: rgba(255, 255, 255, 0.05);
+      }
+
+      .stat .k {
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .stat .v {
+        margin-top: 6px;
+        font-size: 26px;
+        font-weight: 800;
+        letter-spacing: 0.2px;
+      }
+
+      .smallLine {
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.6;
+      }
+
+      .footerNote {
+        text-align: center;
+        color: var(--muted);
+        font-size: 12px;
+        padding: 6px 0 0;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="app">
+      <header>
+        <div class="title">
+          <h1>📅 Age Calculator</h1>
+          <p>Enter your birth date, then calculate your exact age.</p>
+        </div>
+
+        <div class="chip" id="todayChip">Today: —</div>
+      </header>
+
+      <div class="grid">
+        <section class="card">
+          <div class="cardHead">
+            <h2>🧾 Inputs</h2>
+            <span class="chip">Modern UI • Vanilla JS</span>
+          </div>
+
+          <div class="cardBody">
+            <label>
+              <div class="labelRow">
+                <span>Birth Date</span>
+                <span>(Required)</span>
+              </div>
+
+              <input id="birthDate" type="date" />
+            </label>
+
+            <div class="btnRow">
+              <button class="primary" id="btnCalc">Calculate Age</button>
+              <button id="btnToday">Use Today (Demo)</button>
+              <button id="btnClear">Clear</button>
+            </div>
+
+            <div class="msg" id="msgBox">
+              Tip: Choose a birth date and press “Calculate Age”.
+            </div>
+
+            <div class="hint">
+              🔹 Calculation is based on actual calendar rules (months length,
+              leap years).<br />
+              🔹 “Next Birthday” countdown shows how many days remain.
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="cardHead">
+            <h2>📊 Results</h2>
+
+            <span class="chip" id="statusChip">Waiting…</span>
+          </div>
+
+          <div class="cardBody stats">
+            <div class="statGrid">
+              <div class="stat">
+                <div class="k">Years</div>
+                <div class="v" id="outYears">—</div>
+              </div>
+
+              <div class="stat">
+                <div class="k">Months</div>
+                <div class="v" id="outMonths">—</div>
+              </div>
+
+              <div class="stat">
+                <div class="k">Days</div>
+                <div class="v" id="outDays">—</div>
+              </div>
+            </div>
+
+            <div class="smallLine" id="nextBirthdayLine">Next birthday: —</div>
+            <div class="smallLine" id="extraLine">Extra info: —</div>
+          </div>
+        </section>
+      </div>
+
+      <div class="footerNote">
+        Built with ❤️ using HTML + CSS + JavaScript (no libraries)
+      </div>
+    </div>
+
+    <script>
+    
+      const birthDateInput = document.getElementById("birthDate");
+
+      const btnCalc = document.getElementById("btnCalc");
+      const btnToday = document.getElementById("btnToday");
+      const btnClear = document.getElementById("btnClear");
+
+      const outYears = document.getElementById("outYears");
+      const outMonths = document.getElementById("outMonths");
+      const outDays = document.getElementById("outDays");
+
+      const nextBirthdayLine = document.getElementById("nextBirthdayLine");
+      const extraLine = document.getElementById("extraLine");
+
+      const todayChip = document.getElementById("todayChip");
+      const statusChip = document.getElementById("statusChip");
+
+      const msgBox = document.getElementById("msgBox");
+
+     
+      function formatDateForChip(date) {
+        return date.toLocaleDateString(undefined, {
+          weekday: "short",
+          year: "numeric",
+          month: "short",
+          day: "2-digit",
+        });
+      }
+
+      
+      function stripTime(date) {
+        return new Date(date.getFullYear(), date.getMonth(), date.getDate());
+      }
+
+      function daysInMonth(year, monthIndex) {
+        return new Date(year, monthIndex + 1, 0).getDate();
+      }
+
+      function showMessage(type, text) {
+        msgBox.classList.remove("good", "bad");
+        if (type === "good") msgBox.classList.add("good");
+        if (type === "bad") msgBox.classList.add("bad");
+        msgBox.textContent = text;
+      }
+
+      function setStatus(text) {
+        statusChip.textContent = text;
+      }
+
+      function resetOutputs() {
+        outYears.textContent = "—";
+        outMonths.textContent = "—";
+        outDays.textContent = "—";
+        nextBirthdayLine.textContent = "Next birthday: —";
+        extraLine.textContent = "Extra info: —";
+        setStatus("Waiting…");
+      }
+
+      function calculateExactAge(birthDate, today) {
+
+        let years = today.getFullYear() - birthDate.getFullYear();
+        let months = today.getMonth() - birthDate.getMonth();
+        let days = today.getDate() - birthDate.getDate();
+      
+
+        if (days < 0) {
+
+          const prevMonthIndex = (today.getMonth() - 1 + 12) % 12;
+
+          const prevMonthYear =
+            today.getMonth() === 0
+              ? today.getFullYear() - 1
+              : today.getFullYear();
+
+          const prevMonthDays = daysInMonth(prevMonthYear, prevMonthIndex);//stop
+
+          days += prevMonthDays;
+          months -= 1;
+
+        }
+
+        if (months < 0) {
+          months += 12;
+          years -= 1;
+        }
+
+        return { years, months, days };
+      }
+
+      function daysUntilNextBirthday(birthDate, today) {
+
+        const thisYear = today.getFullYear();
+
+        let next = new Date(
+          thisYear,
+          birthDate.getMonth(),
+          birthDate.getDate()
+        );
+
+        if (stripTime(next) < stripTime(today)) {
+          next = new Date(
+            thisYear + 1,
+            birthDate.getMonth(),
+            birthDate.getDate()
+          );
+        }
+
+        const msPerDay = 1000 * 60 * 60 * 24;
+        const diffMs = stripTime(next) - stripTime(today);
+        console.log(diffMs / msPerDay);
+        const diffDays = Math.round(diffMs / msPerDay);
+
+        return {nextBirthdayDate: next, daysLeft: diffDays };
+      }
+
+      const now = new Date();
+      todayChip.textContent = `Today: ${formatDateForChip(now)}`;
+
+      btnCalc.addEventListener("click", () => {
+        const birthValue = birthDateInput.value;
+
+        if (!birthValue) {
+          showMessage("bad", "❌ Please select your birth date first.");
+          resetOutputs();
+          return;
+        }
+        const [y, m, d] = birthValue.split("-").map(Number);
+        const birthDate = new Date(y, m - 1, d);
+
+        const today = stripTime(new Date());
+    
+        if (stripTime(birthDate) > today) {
+          showMessage("bad", "❌ Birth date cannot be in the future.");
+          resetOutputs();
+          return;
+        }
+
+        if (y < 1900) {
+          showMessage("bad", "❌ Please enter a valid year (1900 or later).");
+          resetOutputs();
+          return;
+        }
+
+        const age = calculateExactAge(birthDate, today);//stop
+
+        outYears.textContent = age.years;
+        outMonths.textContent = age.months;
+        outDays.textContent = age.days;
+
+        const { nextBirthdayDate, daysLeft } = daysUntilNextBirthday(
+          birthDate,
+          today
+        );
+
+        nextBirthdayLine.textContent = `Next birthday: ${formatDateForChip(
+          nextBirthdayDate
+        )} (in ${daysLeft} day${daysLeft === 1 ? "" : "s"})`;
+
+        
+
+        const msPerDay = 1000 * 60 * 60 * 24;
+        const totalDays = Math.floor((today - stripTime(birthDate)) / msPerDay);
+
+        extraLine.textContent = `Extra info: You have lived about ${totalDays.toLocaleString()} days.`;
+
+        showMessage("good", "✅ Age calculated successfully.");
+        setStatus("Calculated ✅");
+      });
+
+      btnToday.addEventListener("click", () => {
+        const t = new Date();
+
+        const yyyy = t.getFullYear();
+        const mm = String(t.getMonth() + 1).padStart(2, "0");
+        const dd = String(t.getDate()).padStart(2, "0");
+
+        birthDateInput.value = `${yyyy}-${mm}-${dd}`;
+
+        showMessage(
+          "neutral",
+          "📌 Birth date set to today (demo). Now click Calculate."
+        );
+        setStatus("Ready…");
+      });
+
+      btnClear.addEventListener("click", () => {
+        birthDateInput.value = "";
+        resetOutputs();
+        showMessage(
+          "neutral",
+          "Tip: Choose a birth date and press “Calculate Age”."
+        );
+      });
+
+      birthDateInput.addEventListener("change", () => {
+        setStatus("Ready…");
+        showMessage("neutral", "📌 Date selected. Click “Calculate Age”.");
+      });
+
+
+    </script>
+  </body>
+</html>
